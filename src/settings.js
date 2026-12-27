@@ -42,7 +42,7 @@ export function loadSettingsFile(file) {
   try {
     json = JSON.parse(text);
   } catch (e) {
-    return { file, error: `JSON 解析失败: ${e.message}`, permissions: { allow: [], ask: [], deny: [] } };
+    return { file, error: `JSON parse failed: ${e.message}`, permissions: { allow: [], ask: [], deny: [] } };
   }
   const perms = json.permissions || {};
   const out = { file, permissions: {} };

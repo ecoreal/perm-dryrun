@@ -36,7 +36,7 @@ test("--version and missing command", () => {
   assert.equal(run(["--version"]).status, 0);
   const r = run([]);
   assert.equal(r.status, 1);
-  assert.ok(r.stderr.includes("需要一条命令"));
+  assert.ok(r.stderr.includes("a command is required"));
 });
 
 test("end-to-end json: compound command across two layers", () => {
@@ -55,7 +55,7 @@ test("end-to-end terminal: absent layers are dropped, verdicts colored honestly"
   const { home, proj } = fixtureEnv();
   const r = run(["--home", home, "--cwd", proj, "--no-color", "npm publish"]);
   assert.equal(r.status, 0, r.stderr);
-  assert.ok(r.stdout.includes("总判定: ask"));
+  assert.ok(r.stdout.includes("verdict: ask"));
   assert.ok(!r.stdout.includes("undefined"));
   // managed layer does not exist in the fixture — must not appear
   assert.ok(!r.stdout.includes("managed"));

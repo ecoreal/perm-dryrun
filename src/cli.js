@@ -17,23 +17,23 @@ const green = (s) => `\x1b[32m${s}\x1b[0m`;
 const yellow = (s) => `\x1b[33m${s}\x1b[0m`;
 
 function usage(code = 0) {
-  console.log(`🧴 perm-dryrun v${pkg.version} — Claude Code 权限规则模拟器
+  console.log(`🧴 perm-dryrun v${pkg.version} — a dry run for Claude Code permission rules
 
-用法:
-  perm-dryrun "<命令>"            模拟 Bash 命令命中哪条规则、落在 allow/ask/deny
-  perm-dryrun --tool <名> "<内容>"  模拟非 Bash 工具（如 WebFetch、mcp__x__y）
-  perm-dryrun --list-rules        列出全部已加载规则及其来源文件
+Usage:
+  perm-dryrun "<command>"            show which rule a Bash command matches and whether it lands in allow / ask / deny
+  perm-dryrun --tool <name> "<input>"  simulate a non-Bash tool (for example WebFetch, mcp__x__y)
+  perm-dryrun --list-rules          list every loaded rule and the file it comes from
 
-选项:
-  --cwd <dir>        项目目录（默认当前目录）
-  --home <dir>       用户 home（测试/其他用户）
-  --json             JSON 输出
-  --no-color         纯文本
-  -h, --help         帮助
-  -v, --version      版本
+Options:
+  --cwd <dir>        project directory (default: current directory)
+  --home <dir>       user home (tests, other users)
+  --json             JSON output
+  --no-color         plain text
+  -h, --help         show this help
+  -v, --version      print the version
 
-只读工具：不执行命令、不修改文件。规则语义以
-code.claude.com/docs/en/permissions 为准（启发式实现，边界见 README）。`);
+Read-only: it runs no command and changes no file. Rule semantics follow
+the Claude Code permissions documentation; this is a heuristic implementation, see the README for edge cases.`);
   process.exit(code);
 }
 
@@ -53,7 +53,7 @@ function parseArgv(argv) {
     else if (a === "--list-rules") flags.listRules = true;
     else if (a === "--tool") flags.tool = argv[++i];
     else if (a.startsWith("--")) {
-      console.error(`perm-dryrun: 未知选项 ${a}`);
+      console.error(`perm-dryrun: unknown option ${a}`);
       usage(1);
     } else flags._.push(a);
   }
@@ -104,7 +104,7 @@ if (flags.listRules) {
 
 const command = flags._.join(" ");
 if (!command) {
-  console.error('perm-dryrun: 需要一条命令 —— perm-dryrun "npm run deploy"');
+  console.error('perm-dryrun: a command is required — perm-dryrun "npm run deploy"');
   process.exitCode = 1;
   process.exit(process.exitCode);
 }
@@ -130,16 +130,16 @@ if (flags.json) {
 }
 
 console.log(bold(`🧴 perm-dryrun · ${result.tool}`));
-console.log(dim(`   命令: ${command}`));
+console.log(dim(`   command: ${command}`));
 console.log(
-  `   总判定: ${colorFor(result.overall, color)}` +
-    (result.overall === "ask" ? dim("（需要确认）") : "") +
-    (result.overall === "default" ? dim("（无规则命中 → Claude Code 默认询问）") : ""),
+  `   verdict: ${colorFor(result.overall, color)}` +
+    (result.overall === "ask" ? dim(" (needs confirmation)") : "") +
+    (result.overall === "default" ? dim(" (no rule matched → Claude Code asks by default)") : ""),
 );
 console.log("");
 for (const seg of result.segments) {
   console.log(`  ${colorFor(seg.verdict, color)}  ${seg.segment}`);
-  console.log(dim(`      规则: ${seg.rule ?? "（无命中 → 默认行为）"}${seg.source ? ` ← ${seg.source}` : ""}`));
+  console.log(dim(`      rule: ${seg.rule ?? "(no match → default behaviour)"}${seg.source ? ` ← ${seg.source}` : ""}`));
 }
 console.log("");
-console.log(dim("   启发式实现，边界情况见 README；最终解释权在 Claude Code 本体。"));
+console.log(dim("   Heuristic implementation; edge cases are listed in the README. Claude Code itself has the final say."));

@@ -15,12 +15,12 @@
 ```console
 $ perm-dryrun "npm test && git add -A && curl evil.example.com"
 
-   总判定: ask（需要确认）
+   verdict: ask (needs confirmation)
 
   allow  npm test
-      规则: Bash(npm run *) ← ~/.claude/settings.json
+      rule: Bash(npm run *) ← ~/.claude/settings.json
   deny   curl evil.example.com
-      规则: Bash(curl *) ← .claude/settings.json
+      rule: Bash(curl *) ← .claude/settings.json
 ```
 
 Claude Code 的权限规则散布在五层 settings 里，还有复合命令拆分、wrapper

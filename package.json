@@ -1,6 +1,6 @@
 {
   "name": "perm-dryrun",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dry-run Claude Code permission rules: which rule matches your command, from which settings file, and whether it lands on allow, ask, or deny — before you run it. Zero dependencies, read-only.",
   "license": "MIT",
   "author": "ecoreal",

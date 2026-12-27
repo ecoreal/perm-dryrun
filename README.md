@@ -15,14 +15,14 @@
 ```console
 $ perm-dryrun "npm test && git add -A && curl evil.example.com"
 
-   总判定: ask（需要确认）
+   verdict: ask (needs confirmation)
 
   allow  npm test
-      规则: Bash(npm run *) ← ~/.claude/settings.json
+      rule: Bash(npm run *) ← ~/.claude/settings.json
   allow  git add -A
-      规则: Bash(git *) ← ~/.claude/settings.json
+      rule: Bash(git *) ← ~/.claude/settings.json
   deny   curl evil.example.com
-      规则: Bash(curl *) ← .claude/settings.json
+      rule: Bash(curl *) ← .claude/settings.json
 ```
 
 Claude Code's permission rules are spread across five settings layers with
