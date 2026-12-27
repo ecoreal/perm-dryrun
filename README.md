@@ -41,6 +41,8 @@ file, and whether the command lands on allow, ask, or deny.
   anchors `//` `~/` `/`; `mcp__*` tool wildcards
 - **Read-only** — executes nothing, modifies nothing, offline
 
+<img src="docs/demo.gif" alt="Terminal recording: perm-dryrun splits "npm test && git add -A && curl evil.example.com", shows allow/allow/deny with the exact rule and settings file for each segment, then lists every loaded rule" width="100%">
+
 ## Install
 
 ```bash
