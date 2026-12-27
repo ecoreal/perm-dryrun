@@ -44,9 +44,10 @@ file, and whether the command lands on allow, ask, or deny.
 ## Install
 
 ```bash
-npm install -g perm-dryrun
+npm install -g github:ecoreal/perm-dryrun   # straight from Git — works today
 # or run once, install nothing:
-npx perm-dryrun "npm test && git add -A"
+npx github:ecoreal/perm-dryrun "npm test && git add -A"
+# after the first npm release: npm install -g perm-dryrun
 ```
 
 ## Usage

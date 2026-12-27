@@ -40,9 +40,9 @@ allow / ask / deny。
 ## 安装
 
 ```bash
-npm install -g perm-dryrun
+npm install -g github:ecoreal/perm-dryrun
 # 或者不装，直接跑一次：
-npx perm-dryrun "npm test && git add -A"
+npx github:ecoreal/perm-dryrun "npm test && git add -A"
 ```
 
 ## 用法
