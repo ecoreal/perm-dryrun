@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.0 — 2026-12-27
 
 - **README demo.** A recorded terminal session (`docs/demo.gif`) captured against a synthetic fixture; the install commands work straight from Git until the first registry release.
 - **English-first CLI.** All output and help text are in English; the Chinese README remains as `README.zh-CN.md`.
